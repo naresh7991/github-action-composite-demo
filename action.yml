@@ -1,5 +1,15 @@
 name: composite demo action
 description: A demo composite action
+
+inputs:
+  message:
+    description: "printing this message"
+    required: true
+    default: "custom message"
+outputs:
+  time:
+    description: "hello"
+    value: ${{ steps.set-time.outputs.time }}
 runs:
   using: composite
   steps:
@@ -13,5 +23,11 @@ runs:
     
     - name: step3 set output
       id: set-time
-      run: echo "time=$(date -u +"%Y-%m-%dT%H:%M:%SZ")" >> $GITHUB_OUTPUT
+      run: |
+        current_time=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+        echo "time=$current_time" >> $GITHUB_OUTPUT
+      shell: bash
+    
+    - name: step4 print input message
+      run: echo "input message = ${{inputs.message}}"
       shell: bash
