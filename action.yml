@@ -1,0 +1,17 @@
+name: composite demo action
+description: A demo composite action
+runs:
+  using: composite
+  steps:
+    - name: step1 print username
+      run: echo "trigger action by ${{ github.actor }}" 
+      shell: bash
+    
+    - name: step2 printing time
+      run: echo "Time- $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+      shell: bash
+    
+    - name: step3 set output
+      id: set-time
+      run: echo "time=$(date -u +"%Y-%m-%dT%H:%M:%SZ")" >> $GITHUB_OUTPUT
+      shell: bash
